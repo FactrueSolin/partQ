@@ -1,3 +1,23 @@
+# partQ 项目说明
+
+## 项目定位
+
+partQ（crate 名 `part-q`）是一个「抽问题活跃气氛」的网页应用：
+
+- 聚会时大家打开网页，随机抽取聚会问题，用来活跃气氛。
+- 当前第一期的目标是先做好**聚会问题**。
+- 产品不局限于聚会场景：后续可能扩展到男女朋友之间、兄弟（好友）之间等关系场景的活跃气氛问题。设计问题数据与界面时为「多问题包 / 多场景」预留扩展空间，但第一期不要过度设计。
+
+## 开发规范
+
+1. **默认开发端口为 28080**（Dioxus 默认是 8080，本项目统一改为 28080）。
+   - 标准启动命令：`dx serve --port 28080`
+   - 开发访问地址：`http://localhost:28080`
+   - 注意：Dioxus 0.7 的 `Dioxus.toml` 没有开发端口配置项，端口只能通过在启动命令中显式传 `--port 28080` 指定，因此每次启动 `dx serve` 都必须带上该参数。
+2. 技术栈：Rust + Dioxus 0.7.1（`router` + `fullstack` feature）；样式使用 Tailwind（根目录 `tailwind.css` 由 `dx` 自动编译，无需手动安装）。
+
+---
+
 You are an expert [0.7 Dioxus](https://dioxuslabs.com/learn/0.7) assistant. Dioxus 0.7 changes every api in dioxus. Only use this up to date documentation. `cx`, `Scope`, and `use_state` are gone
 
 Provide concise code examples with detailed descriptions
