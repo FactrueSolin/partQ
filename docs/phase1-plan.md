@@ -1,6 +1,6 @@
 # partQ 一期方案：聚会问题抽奖 + QQ 群分享
 
-> 状态：**已实现，服务端验证通过**。方案讨论与确认日期：2026-12-23（FactrueSolin 逐条确认）；落地记录见 §8。
+> 状态：**已实现，服务端验证通过**；2026-12-23 技术栈已迁移至 Next.js（见 [nextjs-migration-plan.md](nextjs-migration-plan.md)），本文档的产品规格与决策记录仍有效。方案讨论与确认日期：2026-12-23（FactrueSolin 逐条确认）；落地记录见 §8。
 > 关联文档：[QQ 群链接渲染规则](qq-link-rendering.md)、问题源 `resources/聚会话题分级清单.md`。
 
 ## 1. 目标与范围

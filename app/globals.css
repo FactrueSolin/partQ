@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* partQ 全局样式：基础外观与动画（布局用 Tailwind 工具类）。平移自 assets/styling/main.css。 */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 结果卡片揭晓动画 */
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.reveal-pop {
+  animation: reveal-pop 0.35s ease-out;
+}

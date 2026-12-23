@@ -10,11 +10,11 @@ partQ（crate 名 `part-q`）是一个「抽问题活跃气氛」的网页应用
 
 ## 开发规范
 
-1. **默认开发端口为 28080**（Dioxus 默认是 8080，本项目统一改为 28080）。
-   - 标准启动命令：`dx serve --port 28080`
+1. **默认开发端口为 28080**。
+   - 开发启动命令：`npm run dev`（即 `next dev -p 28080`）
+   - 生产启动命令：`npm start`（即 `next start -p 28080`）
    - 开发访问地址：`http://localhost:28080`
-   - 注意：Dioxus 0.7 的 `Dioxus.toml` 没有开发端口配置项，端口只能通过在启动命令中显式传 `--port 28080` 指定，因此每次启动 `dx serve` 都必须带上该参数。
-2. 技术栈：Rust + Dioxus 0.7.1（`router` + `fullstack` feature）；样式使用 Tailwind（根目录 `tailwind.css` 由 `dx` 自动编译，无需手动安装）。
+2. 技术栈：Next.js 16（App Router）+ React 19 + TypeScript + Tailwind CSS v4；数据源 `resources/question.csv` 经 `scripts/gen-questions.mjs` 构建期生成 `src/data/questions.json`（CSV 仍是唯一数据源，改题需重新构建）。
 
 ---
 
