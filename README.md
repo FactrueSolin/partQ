@@ -1,58 +1,32 @@
-# Development
+# partQ
 
-Your new jumpstart project includes basic organization with an organized `assets` folder and a `components` folder.
-If you chose to develop with the router feature, you will also have a `views` folder.
+「抽问题活跃气氛」的网页应用：聚会时大家打开网页，随机抽取聚会问题。第一期专注聚会问题，数据模型预留情侣/兄弟等多场景扩展。
 
-```
-project/
-├─ assets/ # Any assets that are used by the app should be placed here
-├─ src/
-│  ├─ main.rs # The entrypoint for the app. It also defines the routes for the app.
-│  ├─ components/
-│  │  ├─ mod.rs # Defines the components module
-│  │  ├─ hero.rs # The Hero component for use in the home page
-│  │  ├─ echo.rs # The echo component uses server functions to communicate with the server
-│  ├─ views/ # The views each route will render in the app.
-│  │  ├─ mod.rs # Defines the module for the views route and re-exports the components for each route
-│  │  ├─ blog.rs # The component that will render at the /blog/:id route
-│  │  ├─ home.rs # The component that will render at the / route
-├─ Cargo.toml # The Cargo.toml file defines the dependencies and feature flags for your project
+## 开发
+
+```sh
+dx serve --port 28080
 ```
 
-### Automatic Tailwind (Dioxus 0.7+)
+访问 http://localhost:28080 。Dioxus 0.7 的 `Dioxus.toml` 没有端口配置项，`--port 28080` 必须显式传。
 
-As of Dioxus 0.7, there no longer is a need to manually install tailwind. Simply `dx serve` and you're good to go!
+## 页面
 
-Automatic tailwind is supported by checking for a file called `tailwind.css` in your app's manifest directory (next to Cargo.toml). To customize the file, use the dioxus.toml:
+- `/` 抽奖页：数据驱动的等级筛选 + 老虎机抽奖动画 + 结果卡片（复制分享链接 / 再抽一次）。
+- `/q/:id` 问题分享页：QQ 群卡片落地页，SSR 直出 itemprop + OG meta，卡片标题即题干，群友不点开也能读题。
 
-```toml
-[application]
-tailwind_input = "my.css"
-tailwind_output = "assets/out.css"
-```
+## 数据
 
-### Tailwind Manual Install
+- 运行时唯一数据源：`resources/question.csv`（90 题：初级 75 / 中级 15），`include_str!` 编译期嵌入，服务端启动时解析一次。
+- 字段与 ID 规则见 `docs/phase1-plan.md`；题目参考源 `resources/聚会话题分级清单.md`。
+- 加题：CSV 追加行，id 接最大号继续排（只增、不改、不复用），填 `added_at`。
+- 改题：填 `updated_at`，分享链接自动带 `?v=` 绕开腾讯按 URL 键控的旧卡片缓存。
 
-To use tailwind plugins or manually customize tailwind, you can can install the Tailwind CLI and use it directly.
+## 配置
 
-1. Install npm: https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
-2. Install the Tailwind CSS CLI: https://tailwindcss.com/docs/installation/tailwind-cli
-3. Run the following command in the root of the project to start the Tailwind CSS compiler:
+- `PUBLIC_BASE_URL`：公网基础 URL（默认 `https://partq.cd.actrue.cn`），用于 `og:url` 与分享链接；本地联调可用环境变量覆盖。
 
-```bash
-npx @tailwindcss/cli -i ./input.css -o ./assets/tailwind.css --watch
-```
+## 文档
 
-### Serving Your App
-
-Run the following command in the root of your project to start developing with the default platform:
-
-```bash
-dx serve --platform web
-```
-
-To run for a different platform, use the `--platform platform` flag. E.g.
-```bash
-dx serve --platform desktop
-```
-
+- `docs/phase1-plan.md`：一期方案与决策记录。
+- `docs/qq-link-rendering.md`：QQ 群链接卡片渲染规则调查。

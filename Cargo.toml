@@ -8,6 +8,16 @@ edition = "2021"
 
 [dependencies]
 dioxus = { version = "0.7.1", features = ["router", "fullstack"] }
+# wasm-bindgen feature 必须显式开启：否则 futures-timer 在 wasm 上回退到
+# native 实现（Instant::now()），点击抽奖时 panic「time not implemented on this platform」。
+futures-timer = { version = "3.0", features = ["wasm-bindgen"] }
+serde = { version = "1", features = ["derive"] }
+
+# csv/rand 只在服务端使用（CSV 解析与抽题）；
+# rand 的 getrandom 依赖在 wasm 目标上会 compile_error，故排除 wasm。
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+csv = "1.3"
+rand = "0.8"
 
 [features]
 default = ["web"]
