@@ -4,11 +4,21 @@
 
 ## 开发
 
+仅本机访问（标准命令）：
+
 ```sh
 dx serve --port 28080
 ```
 
-访问 http://localhost:28080 。Dioxus 0.7 的 `Dioxus.toml` 没有端口配置项，`--port 28080` 必须显式传。
+**公网/局域网访问（Windows）**：dx 0.7.12 的 devserver 在 `--addr 0.0.0.0` 时会把该地址同时用作上游连接地址，Windows 上 connect 到 0.0.0.0 无效，导致所有请求挂起（上游 bug，详见 `docs/phase1-plan.md` §8）。绕过方式：dx 跑 28081，TCP 转发器占用 0.0.0.0:28080：
+
+```sh
+dx serve --port 28081 --open false
+rustc -O tools/tcp-forward.rs -o target/tcp-forward.exe   # 首次
+./target/tcp-forward.exe 0.0.0.0:28080 127.0.0.1:28081
+```
+
+两种模式下对外访问地址都是 http://localhost:28080 （公网模式另含 http://<局域网IP>:28080）。跨机器访问还需 Windows 防火墙入站规则/路由器端口映射放行 28080。
 
 ## 页面
 

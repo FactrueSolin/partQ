@@ -175,9 +175,12 @@ QQ 群卡片真实效果实测留到域名绑定后（见 §4）。
 
 - 2026-12-23 03:54 用户实测：点击「抽问题」panic `time not implemented on this platform`。根因：`futures-timer` 的 wasm 后端 gated 在 `wasm-bindgen` feature（默认不开），wasm 上回退到 native 实现调用 `Instant::now()`。修复：`futures-timer = { version = "3.0", features = ["wasm-bindgen"] }`，wasm 侧改走 `gloo_timers::TimeoutFuture`（浏览器 setTimeout）。双目标 check 通过，新 bundle 的 JS glue 已含 setTimeout 导入。
 - dx 0.7.12 watcher 备注：仅改 Cargo.toml 不触发全量重建（touch src 只走 hotreload）；依赖/feature 变更后需重启 `dx serve`。
+- 2026-12-23 晚：用户要求 `--addr 0.0.0.0` 公网访问，所有请求挂起。对照实验定位为 **dx 0.7.12 上游 bug**：devserver 把 `--addr` 同时用作上游连接地址，Windows 的 connect() 到 0.0.0.0 无效；app 子进程（dx 重命名为 `server-*.exe`、随机端口）本身健康（直连 200，含 IP=0.0.0.0 与 devserver 环境变量对照）。绕过：`dx serve --port 28081`（localhost）+ `tools/tcp-forward.rs` 转发 `0.0.0.0:28080 → 127.0.0.1:28081`。已验证 localhost 与局域网 IP 的 :28080 均 200，SSR meta 与 draw API 正常。
 
 ### 未跑 / 待办
 
 - 浏览器点击实测：用户已实测发现上述 panic 并修复；修复后待用户硬刷新复测（动画、复制按钮、筛选切换）。
 - QQ 群卡片实测：待域名 `partq.cd.actrue.cn` 绑定公网后，按 `docs/qq-link-rendering.md` §6 执行（urlsec 自查 + 小号发群）。
+- 跨机器访问未从另一台设备实测：取决于 Windows 防火墙入站规则与路由器端口映射（需放行 28080）。
+- 转发器是 dx 上游 bug 的绕过：可向上游报 issue 或升级 dx 后移除（届时恢复 `dx serve --port 28080 --addr 0.0.0.0`）。
 - 环境备注：开发时 28080 被一个跑在其它检出的旧 `dx serve`（PID 51900）占用，已停掉并由本工作树接管；dx 0.7.12 对 dioxus 0.7.10 有非致命版本警告，构建与运行均正常。
